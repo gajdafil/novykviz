@@ -171,7 +171,7 @@ function importCard() {
   <input type="file" accept=".txt,text/plain" onchange="readFile(this.files[0])"><label>Obsah (lze upravit)</label><textarea id="itxt">${esc(S.txt)}</textarea><p></p><button class="gold" onclick="checkImport()">Zkontrolovat import</button>`;
   if (P) {
     h += P.errors.length ? `<p class="err">Nalezeno ${P.errors.length} chyb(y) – import není možný:</p><ul>${P.errors.map(e => `<li class="err">${esc(e)}</li>`).join('')}</ul>`
-      : `<p class="res">Rozpoznáno ${P.rounds.length} kol, ${P.rounds.length * 2} podokruhů, ${qcount(P)} klasických otázek a ${P.rounds.length} tipovaček.</p><button onclick="askImport()">Potvrdit import</button>`;
+      : `<p class="res">Rozpoznáno ${P.rounds.length} kol, ${P.rounds.reduce((a, r) => a + r.subs.length, 0)} podokruhů, ${qcount(P)} klasických otázek a ${P.rounds.length} tipovaček.</p><button onclick="askImport()">Potvrdit import</button>`;
     if (P.warnings.length) h += `<p><b>Upozornění:</b></p><ul>${P.warnings.map(e => `<li class="sm">${esc(e)}</li>`).join('')}</ul>`;
     h += P.rounds.map(r => `<p><b>Kolo ${r.n}</b></p>${r.subs.map(s => `<p><i>Podokruh: ${esc(s.title)}</i></p><ol class="sm">${s.qs.map(x => `<li>${esc(x.text)} → <b style="white-space:pre-line">${esc(x.ans ?? '?')}</b>${mediaPrev(x.media)}</li>`).join('')}</ol>`).join('')}<p class="sm">Tip: ${esc((r.tips[0] || {}).text)} → <b>${esc((r.tips[0] || {}).ans ?? '?')}</b>${mediaPrev((r.tips[0] || {}).media)}</p>`).join('');
   }
