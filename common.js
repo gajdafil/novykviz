@@ -67,7 +67,7 @@ function parseTxt(txt) {
     const p = `Kolo ${x.n}: `;
     if (x.n < 1 || x.n > 5) err.push(p + 'číslo kola musí být 1–5.');
     if (R.filter(y => y.n === x.n).length > 1 && R.findIndex(y => y.n === x.n) === i) err.push(p + 'kolo je uvedeno vícekrát.');
-    if (x.subs.length !== 2) err.push(p + `musí mít právě 2 podokruhy (nalezeno ${x.subs.length}).`);
+    if (x.subs.length < 1 || x.subs.length > 5) err.push(p + `musí mít 1 až 5 podokruhů (nalezeno ${x.subs.length}).`);
     x.subs.forEach((s, si) => {
       const sp = `${p}podokruh ${si + 1}: `;
       if (!s.title) err.push(sp + 'chybí název.');
